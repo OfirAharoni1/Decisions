@@ -1,0 +1,241 @@
+pair_id,treated_row_index,untreated_row_index,treated_pe,untreated_pe,treated_decision,untreated_decision,pe_group,decision_result
+1,10353,34359,0,0,0,0,neither,tie
+2,42336,27113,0,0,0,0,neither,tie
+3,51883,24189,0,0,0,0,neither,tie
+4,51157,16849,0,0,1,0,neither,mixed
+5,14522,34723,0,0,0,0,neither,tie
+6,16070,58060,0,0,0,0,neither,tie
+7,15755,60057,0,0,0,0,neither,tie
+8,35027,21050,0,0,0,0,neither,tie
+9,21978,18433,0,0,0,0,neither,tie
+10,55290,43974,0,0,0,0,neither,tie
+11,11860,35734,0,0,0,0,neither,tie
+12,10383,24505,0,1,0,0,untreated only,worse
+13,58500,9157,0,0,1,1,neither,tie
+14,18439,18655,1,0,0,0,treated only,better
+15,33837,57984,0,0,0,0,neither,tie
+16,3223,47110,0,0,0,0,neither,tie
+17,49058,50196,0,0,0,0,neither,tie
+18,6653,16478,0,0,0,0,neither,tie
+19,40694,13187,0,0,0,0,neither,tie
+20,17346,13113,0,0,0,0,neither,tie
+21,10705,27462,0,0,0,0,neither,tie
+22,2330,41034,0,0,0,0,neither,tie
+23,48550,59326,0,0,0,0,neither,tie
+24,50408,56480,0,0,0,0,neither,tie
+25,48077,56630,0,0,0,0,neither,tie
+26,32228,46887,0,0,0,0,neither,tie
+27,22663,210,0,0,0,0,neither,tie
+28,44703,40523,0,0,0,0,neither,tie
+29,41662,18571,0,0,1,1,neither,tie
+30,34425,15463,0,0,0,0,neither,tie
+31,46914,7904,0,0,0,0,neither,tie
+32,20596,24722,1,0,1,0,treated only,mixed
+33,24393,40753,0,0,0,0,neither,tie
+34,56824,20789,0,0,0,0,neither,tie
+35,13543,53281,1,0,0,0,treated only,better
+36,11669,45599,0,0,0,0,neither,tie
+37,55339,5957,0,0,0,0,neither,tie
+38,13818,46845,0,0,1,1,neither,tie
+39,44637,1671,0,0,0,0,neither,tie
+40,1036,25949,0,0,0,0,neither,tie
+41,16659,57547,0,0,1,1,neither,tie
+42,46330,34870,0,0,0,0,neither,tie
+43,43040,15797,0,0,1,0,neither,mixed
+44,46231,36652,0,0,0,0,neither,tie
+45,25596,53134,0,1,0,0,untreated only,worse
+46,342,33676,0,0,0,0,neither,tie
+47,33897,32535,0,0,0,0,neither,tie
+48,42124,26974,0,0,0,0,neither,tie
+49,21563,53894,0,0,0,0,neither,tie
+50,2680,54190,0,0,0,0,neither,tie
+51,25812,11735,0,0,0,0,neither,tie
+52,58481,11426,0,0,1,0,neither,mixed
+53,52453,31351,1,0,1,1,treated only,worse
+54,15506,47056,0,0,0,0,neither,tie
+55,54630,4474,1,0,1,1,treated only,worse
+56,41357,24104,0,0,0,0,neither,tie
+57,31462,46554,0,0,0,0,neither,tie
+58,40735,38785,0,0,0,0,neither,tie
+59,11946,31559,0,0,0,0,neither,tie
+60,22772,57829,0,0,0,0,neither,tie
+61,56145,36782,0,0,0,0,neither,tie
+62,2199,44172,0,0,0,0,neither,tie
+63,51547,57391,0,0,0,0,neither,tie
+64,8227,20652,0,0,0,0,neither,tie
+65,50976,14000,0,0,0,0,neither,tie
+66,59528,18225,0,0,0,0,neither,tie
+67,10449,60159,0,0,0,0,neither,tie
+68,36025,17365,0,0,0,0,neither,tie
+69,45905,49156,0,0,0,0,neither,tie
+70,50481,42975,0,0,0,0,neither,tie
+71,45522,19818,0,0,0,0,neither,tie
+72,10214,1554,0,0,0,0,neither,tie
+73,29948,3787,0,0,1,1,neither,tie
+74,42516,48607,0,0,0,0,neither,tie
+75,20685,1974,0,1,0,1,untreated only,mixed
+76,20728,67,0,0,0,0,neither,tie
+77,34505,24529,0,1,1,1,untreated only,better
+78,48867,16569,0,0,1,1,neither,tie
+79,23303,22138,1,0,1,1,treated only,worse
+80,39832,21265,0,0,0,0,neither,tie
+81,7231,24154,0,0,0,0,neither,tie
+82,25073,27326,0,0,0,0,neither,tie
+83,4755,39167,0,0,0,0,neither,tie
+84,12290,11760,0,0,1,0,neither,mixed
+85,7325,55137,0,0,0,0,neither,tie
+86,43026,56437,0,0,0,1,neither,mixed
+87,42170,54533,0,0,0,0,neither,tie
+88,55572,11007,0,0,0,0,neither,tie
+89,8835,45691,0,0,1,1,neither,tie
+90,39663,27520,0,0,0,0,neither,tie
+91,51706,57198,0,0,0,0,neither,tie
+92,47345,20903,0,0,0,0,neither,tie
+93,59543,49018,0,0,0,1,neither,mixed
+94,11599,34397,0,0,0,0,neither,tie
+95,9524,42363,0,0,0,0,neither,tie
+96,33867,52245,0,0,0,0,neither,tie
+97,24204,59553,0,0,0,0,neither,tie
+98,59482,56800,0,0,0,0,neither,tie
+99,53494,57950,0,0,0,0,neither,tie
+100,14482,31243,0,1,0,0,untreated only,worse
+101,47617,10215,0,0,0,0,neither,tie
+102,47785,26541,0,0,0,0,neither,tie
+103,24215,20373,0,0,0,0,neither,tie
+104,11054,39739,0,1,0,0,untreated only,worse
+105,47359,58910,0,0,0,0,neither,tie
+106,13807,27803,0,0,0,1,neither,mixed
+107,54558,52337,0,0,0,0,neither,tie
+108,5348,28830,0,0,0,0,neither,tie
+109,37685,45127,0,0,0,0,neither,tie
+110,30120,4142,1,0,0,0,treated only,better
+111,3129,14013,1,1,0,0,both,tie
+112,14176,48351,0,0,0,0,neither,tie
+113,14442,6855,0,0,0,0,neither,tie
+114,17330,35872,1,0,1,1,treated only,worse
+115,55854,45111,0,0,0,0,neither,tie
+116,44088,38244,0,0,0,0,neither,tie
+117,58679,35089,0,0,0,0,neither,tie
+118,41080,54362,0,0,0,0,neither,tie
+119,47468,3772,0,0,1,1,neither,tie
+120,51261,3458,0,0,0,0,neither,tie
+121,34123,9096,0,0,0,0,neither,tie
+122,28867,37713,0,0,0,0,neither,tie
+123,59579,19575,0,0,0,0,neither,tie
+124,21237,19727,0,0,0,0,neither,tie
+125,47547,51434,0,0,1,1,neither,tie
+126,49077,29938,0,0,0,0,neither,tie
+127,1066,7966,0,0,0,0,neither,tie
+128,58361,2694,0,0,0,0,neither,tie
+129,54918,33975,0,0,1,0,neither,mixed
+130,29137,14016,0,1,0,1,untreated only,mixed
+131,2884,45266,0,0,0,0,neither,tie
+132,20625,5624,0,0,0,0,neither,tie
+133,41155,17488,0,0,1,1,neither,tie
+134,58578,26133,0,0,0,0,neither,tie
+135,59391,39611,0,0,0,0,neither,tie
+136,5513,1293,0,0,0,0,neither,tie
+137,9564,57921,0,0,0,0,neither,tie
+138,1530,4778,0,0,0,0,neither,tie
+139,28858,45735,0,0,0,0,neither,tie
+140,29729,60007,0,0,0,1,neither,mixed
+141,22941,41861,0,1,1,1,untreated only,better
+142,35634,1327,0,0,0,0,neither,tie
+143,32894,20736,0,0,0,0,neither,tie
+144,48384,45911,0,0,0,0,neither,tie
+145,6992,13003,0,0,0,1,neither,mixed
+146,2915,34656,0,0,0,0,neither,tie
+147,51523,36939,0,0,0,0,neither,tie
+148,43862,35937,0,0,0,0,neither,tie
+149,54454,30708,0,0,1,0,neither,mixed
+150,21587,54698,0,0,0,0,neither,tie
+151,55688,918,0,0,0,0,neither,tie
+152,18110,36511,0,0,1,1,neither,tie
+153,29801,24394,0,0,0,1,neither,mixed
+154,10594,55834,0,0,1,1,neither,tie
+155,20398,48148,0,0,0,0,neither,tie
+156,18328,39151,0,0,0,0,neither,tie
+157,38273,48578,0,0,0,0,neither,tie
+158,28288,8687,1,1,0,0,both,tie
+159,53203,28599,0,0,0,0,neither,tie
+160,48179,2670,1,0,0,0,treated only,better
+161,2989,11682,0,0,0,0,neither,tie
+162,18207,29569,0,0,0,0,neither,tie
+163,34322,23669,0,1,1,1,untreated only,better
+164,25582,21396,0,0,0,0,neither,tie
+165,48026,8847,0,0,0,0,neither,tie
+166,50071,41244,0,0,0,0,neither,tie
+167,10096,26511,0,0,0,0,neither,tie
+168,13611,28327,0,0,1,1,neither,tie
+169,13870,23678,1,0,0,0,treated only,better
+170,2317,24481,0,0,0,0,neither,tie
+171,284,25912,0,0,0,0,neither,tie
+172,55503,8906,0,0,0,0,neither,tie
+173,20230,32792,0,0,0,0,neither,tie
+174,3907,19730,0,0,0,0,neither,tie
+175,39831,6142,1,0,0,0,treated only,better
+176,7454,45510,0,0,0,0,neither,tie
+177,44144,55251,0,0,0,0,neither,tie
+178,54420,37520,0,1,0,1,untreated only,mixed
+179,8594,8580,1,0,1,0,treated only,mixed
+180,49309,1242,0,0,0,0,neither,tie
+181,33176,34112,0,0,0,0,neither,tie
+182,46964,21737,1,0,0,0,treated only,better
+183,40795,39972,0,0,0,0,neither,tie
+184,42857,53863,0,0,0,0,neither,tie
+185,30960,43073,0,0,0,0,neither,tie
+186,6451,1590,0,0,0,0,neither,tie
+187,31868,16652,0,0,0,0,neither,tie
+188,38518,42033,0,0,0,0,neither,tie
+189,876,22264,0,0,0,1,neither,mixed
+190,26542,45661,0,0,0,0,neither,tie
+191,7588,29282,0,0,0,0,neither,tie
+192,49243,22498,0,0,0,0,neither,tie
+193,3871,54897,0,0,0,1,neither,mixed
+194,46071,31566,0,0,0,0,neither,tie
+195,52710,35620,0,0,0,1,neither,mixed
+196,49220,11064,0,0,0,0,neither,tie
+197,47569,21638,0,0,0,0,neither,tie
+198,39752,1858,0,0,1,1,neither,tie
+199,39548,26637,0,0,0,0,neither,tie
+200,10155,39596,0,0,0,0,neither,tie
+201,8591,21955,1,0,1,1,treated only,worse
+202,20566,10854,0,0,0,0,neither,tie
+203,43027,55458,0,0,1,1,neither,tie
+204,50367,48120,0,0,0,0,neither,tie
+205,17493,12896,0,0,0,0,neither,tie
+206,40973,40697,0,0,0,0,neither,tie
+207,12987,33698,0,1,0,0,untreated only,worse
+208,12866,10347,1,1,0,0,both,tie
+209,2544,5965,0,0,0,0,neither,tie
+210,18365,52431,0,0,0,0,neither,tie
+211,56911,51821,0,0,0,0,neither,tie
+212,44865,16207,0,0,0,0,neither,tie
+213,53216,8377,0,0,0,0,neither,tie
+214,39782,46263,0,0,0,0,neither,tie
+215,22195,37647,0,0,0,0,neither,tie
+216,32179,60679,0,0,0,0,neither,tie
+217,54792,13721,0,0,0,0,neither,tie
+218,47610,1340,1,0,0,0,treated only,better
+219,21861,25799,0,0,0,0,neither,tie
+220,37066,54392,0,0,0,0,neither,tie
+221,56972,45570,0,0,0,0,neither,tie
+222,21397,5954,0,0,0,0,neither,tie
+223,46872,30048,0,0,0,0,neither,tie
+224,569,59708,0,0,0,0,neither,tie
+225,36942,17685,0,0,0,0,neither,tie
+226,29683,4598,0,0,0,1,neither,mixed
+227,31219,1662,0,0,1,0,neither,mixed
+228,46789,26901,0,0,0,1,neither,mixed
+229,2961,22481,0,0,1,0,neither,mixed
+230,36460,30789,0,0,0,0,neither,tie
+231,39911,54038,1,0,1,1,treated only,worse
+232,35559,10756,0,0,0,0,neither,tie
+233,27078,23742,0,0,0,0,neither,tie
+234,52940,7699,0,0,0,0,neither,tie
+235,31445,21570,0,0,0,0,neither,tie
+236,52986,38763,1,0,0,0,treated only,better
+237,47958,14713,0,0,0,0,neither,tie
+238,21523,5694,0,0,0,0,neither,tie
+239,36146,47256,0,0,0,0,neither,tie
+240,55467,40653,0,0,0,0,neither,tie
