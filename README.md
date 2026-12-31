@@ -43,29 +43,27 @@ Paths and settings are constants at the top of each script (no CLI args).
 
 ### Matching
 
-1:1 pairs, each with one test woman who took aspirin and one who didn't.
+All eligible pairs: each aspirin woman is paired with every non-aspirin woman who meets the criteria.
 
 - **Exact match:** `cohort, twin, nullip, prev_pe, chronic_ht, diabetes`
 - **Max difference:** `age` ±5, `bmi` ±3, `map` ±5, `ga_days` ±7
-- **Order:** aspirin women in shuffled order (seeds 42/43), each paired with the closest unused eligible woman without aspirin.
-- **Distance:** sum of |diff| / allowed max over the numeric columns.
 - **Not used for pairing:** `pe`, `pred_prob`, `treat_threshold`.
-- **Excluded:** women with missing values in any matching column.
+- **Self-check:** the script stops if a pair breaks the criteria, is duplicated, or is missing.
 
-**Output:** `matched_pairs.csv`, one row per pair. Columns: both row indices, both `pe`, both decisions, `pe_group`, `decision_result`.
+**Output:** `matched_pairs.csv`, one row per pair. Includes `treated_times_used` and `untreated_times_used`.
 
 ### Results (recorded run)
 
-12,158 test women, 260 with aspirin, 240 of those matched (240 pairs).
+- **Eligible pairs:** 43,320
+- **Treated women:** 260, of whom 240 have ≥1 match and 20 are unmatched.
+- **Untreated women:** 9,800 of 11,898 used.
 
-| `pe_group` | Pairs |
-|---|---:|
-| treated only | 17 |
-| untreated only | 11 |
-| both | 3 |
-| neither | 209 |
-
-PE rate: aspirin 20/240 (8.3%), no aspirin 14/240 (5.8%).
+| `pe_group` | Pairs | % |
+|---|---:|---:|
+| treated only | 1,961 | 4.5 |
+| untreated only | 790 | 1.8 |
+| both | 76 | 0.2 |
+| neither | 40,493 | 93.5 |
 
 **Scoring:** if both women in a pair get the same decision, it picks the woman whose actual treatment agrees with it (1 picks the aspirin woman, 0 the other).
 
@@ -74,14 +72,18 @@ PE rate: aspirin 20/240 (8.3%), no aspirin 14/240 (5.8%).
 - **tie:** same outcome.
 - **mixed:** the two women got different decisions, so the pair isn't scored.
 
-| `decision_result` | Pairs |
-|---|---:|
-| better | 12 |
-| worse | 11 |
-| tie | 193 |
-| mixed | 24 |
+| `decision_result` | Pairs | % |
+|---|---:|---:|
+| better | 1,590 | 3.7 |
+| worse | 682 | 1.6 |
+| tie | 39,667 | 91.6 |
+| mixed | 1,381 | 3.2 |
 
-These are observed comparisons within pairs, not a causal effect of aspirin. Aspirin wasn't randomized, there's confounding by indication, the counts are small, and there are no CIs.
+**Caveats:**
+- **Uneven weight:** treated women with many matches dominate the counts. Weighting is still to do.
+- **Not independent:** pairs share women, so any future CI or test must allow for that.
+- **Not causal:** these are observed comparisons, not a causal effect of aspirin.
+- **"Better" may reflect confounding:** it may reflect confounding by indication rather than the rule's quality.
 
 ---
 

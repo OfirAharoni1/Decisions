@@ -1,6 +1,7 @@
 """
-Form 1:1 matched pairs (aspirin=1 vs aspirin=0) among the test-set women in
-output.csv, then compare observed pre-eclampsia and the threshold decisions.
+Pair each aspirin-treated test-set woman in output.csv with every untreated
+woman who meets the matching criteria (all eligible pairs), then compare
+observed pre-eclampsia and the threshold decisions.
 
 Edit the settings below, then run the script with no arguments.
 """
@@ -9,8 +10,6 @@ Edit the settings below, then run the script with no arguments.
 ORIGINAL_CSV = "/home/aharonox/Decisions/UK_clean.csv"  # original dataset, used to get baseline columns
 OUTPUT_CSV = "/home/aharonox/Decisions/output.csv"           # written by logistic_initial.py
 PAIRS_CSV = "/home/aharonox/Decisions/matched_pairs.csv"     # one row per matched pair
-
-RANDOM_SEED = 42
 
 # Baseline columns that must be identical within a pair
 EXACT_MATCH_COLS = ["cohort", "twin", "nullip", "prev_pe", "chronic_ht", "diabetes"]
@@ -41,35 +40,58 @@ def load_data():
 
 
 def match_pairs(data):
-    """Greedy 1:1 matching without reuse, in a reproducible random order.
+    """All eligible pairs.
 
-    Each treated woman (in shuffled order) is paired with the closest available
-    untreated woman who matches exactly on EXACT_MATCH_COLS and is within
-    NUMERIC_MAX_DIFF on every numeric column. Closeness is the sum of the
-    numeric differences, each divided by its maximum allowed difference.
-    Ties go to whichever untreated woman comes first in the shuffled order.
+    Each treated woman is paired with every untreated woman who matches exactly
+    on EXACT_MATCH_COLS and is within NUMERIC_MAX_DIFF on every numeric column.
+    A woman can be in several pairs on either side; each treated-untreated
+    combination appears once. A treated woman with no eligible untreated woman
+    stays unmatched. Pairs are ordered by treated, then untreated row_index.
     """
-    treated = data[data["aspirin"] == 1].sample(frac=1, random_state=RANDOM_SEED)
-    control = data[data["aspirin"] == 0].sample(frac=1, random_state=RANDOM_SEED + 1)
-    available = pd.Series(True, index=control.index)
+    treated = data[data["aspirin"] == 1].sort_index()
+    control = data[data["aspirin"] == 0].sort_index()
 
     pairs = []
     for t_idx, t in treated.iterrows():
-        ok = available.copy()
+        ok = pd.Series(True, index=control.index)
         for col in EXACT_MATCH_COLS:
             ok &= control[col] == t[col]
-
-        distance = pd.Series(0.0, index=control.index)
         for col, max_diff in NUMERIC_MAX_DIFF.items():
-            diff = (control[col] - t[col]).abs()
-            ok &= diff <= max_diff
-            distance += diff / max_diff if max_diff > 0 else diff
-
-        if ok.any():
-            c_idx = distance[ok].idxmin()
-            available[c_idx] = False
-            pairs.append((t_idx, c_idx))
+            ok &= (control[col] - t[col]).abs() <= max_diff
+        pairs.extend((t_idx, c_idx) for c_idx in control.index[ok])
     return pairs
+
+
+def check_pairs(pairs, data):
+    """Stop with an error unless `pairs` is exactly the set of eligible pairs:
+    no duplicates, every pair meets the criteria, and no eligible pair is missing.
+    Completeness is checked with an independent method (merge on the exact-match
+    columns, then filter by the numeric limits)."""
+    if len(set(pairs)) != len(pairs):
+        raise AssertionError("Duplicate treated-untreated pairs found")
+
+    t = data.loc[[p[0] for p in pairs]].reset_index(drop=True)
+    c = data.loc[[p[1] for p in pairs]].reset_index(drop=True)
+    if not ((t["aspirin"] == 1).all() and (c["aspirin"] == 0).all()):
+        raise AssertionError("A pair does not have one treated and one untreated woman")
+    for col in EXACT_MATCH_COLS:
+        if not (t[col] == c[col]).all():
+            raise AssertionError(f"A pair differs on exact-match column {col}")
+    for col, max_diff in NUMERIC_MAX_DIFF.items():
+        if not ((t[col] - c[col]).abs() <= max_diff).all():
+            raise AssertionError(f"A pair exceeds the {col} limit")
+
+    treated = data[data["aspirin"] == 1].reset_index()
+    control = data[data["aspirin"] == 0].reset_index()
+    both = treated.merge(control, on=EXACT_MATCH_COLS, suffixes=("_t", "_c"))
+    for col, max_diff in NUMERIC_MAX_DIFF.items():
+        both = both[(both[f"{col}_t"] - both[f"{col}_c"]).abs() <= max_diff]
+    expected = set(zip(both["row_index_t"], both["row_index_c"]))
+    if expected != set(pairs):
+        raise AssertionError(
+            f"Pair set mismatch: {len(expected - set(pairs))} eligible pairs missing, "
+            f"{len(set(pairs) - expected)} unexpected"
+        )
 
 
 def pe_group(treated_pe, untreated_pe):
@@ -116,46 +138,54 @@ def main():
     n_missing = n_women - len(eligible)
 
     pairs = match_pairs(eligible)
+    check_pairs(pairs, eligible)
 
-    rows = []
-    for pair_id, (t_idx, c_idx) in enumerate(pairs, start=1):
-        t, c = eligible.loc[t_idx], eligible.loc[c_idx]
-        t_pe, c_pe = int(t["pe"]), int(c["pe"])
-        t_dec, c_dec = int(t["treat_threshold"]), int(c["treat_threshold"])
-        rows.append({
-            "pair_id": pair_id,
-            "treated_row_index": t_idx,
-            "untreated_row_index": c_idx,
-            "treated_pe": t_pe,
-            "untreated_pe": c_pe,
-            "treated_decision": t_dec,
-            "untreated_decision": c_dec,
-            "pe_group": pe_group(t_pe, c_pe),
-            "decision_result": decision_result(t_dec, c_dec, t_pe, c_pe),
-        })
-    result = pd.DataFrame(rows, columns=[
-        "pair_id", "treated_row_index", "untreated_row_index",
-        "treated_pe", "untreated_pe", "treated_decision", "untreated_decision",
-        "pe_group", "decision_result",
-    ])
+    # One row per eligible pair; no deduplication by woman
+    t = eligible.loc[[p[0] for p in pairs]]
+    c = eligible.loc[[p[1] for p in pairs]]
+    t_pe, c_pe = t["pe"].astype(int).to_numpy(), c["pe"].astype(int).to_numpy()
+    t_dec = t["treat_threshold"].astype(int).to_numpy()
+    c_dec = c["treat_threshold"].astype(int).to_numpy()
+
+    result = pd.DataFrame({
+        "pair_id": range(1, len(pairs) + 1),
+        "treated_row_index": [p[0] for p in pairs],
+        "untreated_row_index": [p[1] for p in pairs],
+        "treated_pe": t_pe,
+        "untreated_pe": c_pe,
+        "treated_decision": t_dec,
+        "untreated_decision": c_dec,
+        "pe_group": [pe_group(a, b) for a, b in zip(t_pe, c_pe)],
+        "decision_result": [
+            decision_result(td, cd, tp, cp)
+            for td, cd, tp, cp in zip(t_dec, c_dec, t_pe, c_pe)
+        ],
+    })
+    # How many pairs each woman appears in
+    result["treated_times_used"] = (
+        result.groupby("treated_row_index")["pair_id"].transform("count")
+    )
+    result["untreated_times_used"] = (
+        result.groupby("untreated_row_index")["pair_id"].transform("count")
+    )
     result.to_csv(PAIRS_CSV, index=False)
 
     # ---- Summary ----
     n_pairs = len(result)
-    matched = set(result["treated_row_index"]) | set(result["untreated_row_index"])
-    unmatched = eligible[~eligible.index.isin(matched)]
+    n_treated = int((eligible["aspirin"] == 1).sum())
+    n_untreated = int((eligible["aspirin"] == 0).sum())
+    n_matched_treated = result["treated_row_index"].nunique()
+    n_unique_untreated = result["untreated_row_index"].nunique()
 
     print(f"Women in output.csv:              {n_women}")
     print(f"  excluded (missing match data):  {n_missing}")
     print(f"  eligible for matching:          {len(eligible)}"
-          f"  (aspirin=1: {int((eligible['aspirin'] == 1).sum())},"
-          f" aspirin=0: {int((eligible['aspirin'] == 0).sum())})")
-    print(f"Matched pairs:                    {n_pairs}  ({2 * n_pairs} women)")
-    print(f"Unmatched eligible women:         {len(unmatched)}"
-          f"  (aspirin=1: {int((unmatched['aspirin'] == 1).sum())},"
-          f" aspirin=0: {int((unmatched['aspirin'] == 0).sum())})")
-    print(f"Unmatched in total (incl. excluded): {n_women - 2 * n_pairs}"
-          f"  ({100 * (n_women - 2 * n_pairs) / n_women:.1f}% of {n_women})")
+          f"  (aspirin=1: {n_treated}, aspirin=0: {n_untreated})")
+    print(f"Eligible pairs:                   {n_pairs}")
+    print(f"Treated women with >=1 match:     {n_matched_treated}")
+    print(f"Unmatched treated women:          {n_treated - n_matched_treated}")
+    print(f"Unique untreated women used:      {n_unique_untreated}")
+    print("Check passed: every pair meets the criteria, none missing or duplicated")
 
     print_counts("Observed pre-eclampsia", result["pe_group"],
                  ["treated only", "untreated only", "both", "neither"], n_pairs)
