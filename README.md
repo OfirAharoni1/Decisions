@@ -67,7 +67,7 @@ All eligible pairs: each aspirin woman is paired with every non-aspirin woman wh
 
 Results by group (n = pairs, % of the group):
 
-| Outcome | Both recommended aspirin (n = 99) | Both recommended no aspirin (n = 41,840) |
+| Outcome  | Both recommended aspirin (n = 99) | Both recommended no aspirin (n = 41,840) |
 |---|---:|---:|
 | Better | 16 (16.2%) | 1,574 (3.8%) |
 | Worse | 13 (13.1%) | 669 (1.6%) |
