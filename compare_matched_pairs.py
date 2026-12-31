@@ -121,7 +121,7 @@ def decision_result(treated_dec, untreated_dec, treated_pe, untreated_pe):
 
 
 def print_counts(title, series, order, total):
-    print(f"\n{title} (n={total} pairs)")
+    print(f"\n{title} (denominator: {total} pairs)")
     counts = series.value_counts()
     for label in order:
         n = int(counts.get(label, 0))
@@ -187,10 +187,29 @@ def main():
     print(f"Unique untreated women used:      {n_unique_untreated}")
     print("Check passed: every pair meets the criteria, none missing or duplicated")
 
-    print_counts("Observed pre-eclampsia", result["pe_group"],
-                 ["treated only", "untreated only", "both", "neither"], n_pairs)
-    print_counts("Threshold decision vs observed outcome", result["decision_result"],
-                 ["better", "worse", "tie", "mixed"], n_pairs)
+    # ---- Results split by the two women's recommendations ----
+    agree = result["treated_decision"] == result["untreated_decision"]
+    print(f"\nPairs with different recommendations (excluded below): {int((~agree).sum())}")
+
+    n_agree_mixed = int((agree & (result["decision_result"] == "mixed")).sum())
+    if n_agree_mixed:
+        print(f"Diagnostic: {n_agree_mixed} pairs with agreeing recommendations "
+              f"are classified as 'mixed' (left unchanged, not shown below)")
+
+    groups = [
+        ("Both recommended aspirin", 1),
+        ("Both recommended no aspirin", 0),
+    ]
+    for name, rec in groups:
+        group = result[agree & (result["treated_decision"] == rec)]
+        print(f"\n=== {name}: {len(group)} pairs ===")
+
+        print_counts("Observed pre-eclampsia", group["pe_group"],
+                     ["treated only", "untreated only", "both", "neither"], len(group))
+
+        scored = group[group["decision_result"].isin(["better", "worse", "tie"])]
+        print_counts("Threshold decision vs observed outcome", scored["decision_result"],
+                     ["better", "worse", "tie"], len(scored))
 
     print(f"\nSaved pairs to {PAIRS_CSV}")
 

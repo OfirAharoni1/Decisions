@@ -58,26 +58,22 @@ All eligible pairs: each aspirin woman is paired with every non-aspirin woman wh
 - **Treated women:** 260, of whom 240 have ≥1 match and 20 are unmatched.
 - **Untreated women:** 9,800 of 11,898 used.
 
-| `pe_group` | Pairs | % |
-|---|---:|---:|
-| treated only | 1,961 | 4.5 |
-| untreated only | 790 | 1.8 |
-| both | 76 | 0.2 |
-| neither | 40,493 | 93.5 |
+- **Different recommendations:** 1,381 pairs, excluded from both groups below.
 
-**Scoring:** if both women in a pair get the same decision, it picks the woman whose actual treatment agrees with it (1 picks the aspirin woman, 0 the other).
-
+**Scoring:** when both women get the same recommendation, it picks the woman whose actual treatment agrees with it (aspirin picks the treated woman, no aspirin the untreated one).
 - **better:** she had no PE and her partner did.
 - **worse:** the reverse.
 - **tie:** same outcome.
-- **mixed:** the two women got different decisions, so the pair isn't scored.
 
-| `decision_result` | Pairs | % |
+Results by group (n = pairs, % of the group):
+
+| Outcome | Both recommended aspirin (n = 99) | Both recommended no aspirin (n = 41,840) |
 |---|---:|---:|
-| better | 1,590 | 3.7 |
-| worse | 682 | 1.6 |
-| tie | 39,667 | 91.6 |
-| mixed | 1,381 | 3.2 |
+| Better | 16 (16.2%) | 1,574 (3.8%) |
+| Worse | 13 (13.1%) | 669 (1.6%) |
+| Tie | 70 (70.7%) | 39,597 (94.6%) |
+
+Better and worse refer to the observed outcome of the woman whose actual treatment matched the recommendation, compared with her partner. A tie means both women had the same outcome.
 
 **Caveats:**
 - **Uneven weight:** treated women with many matches dominate the counts. Weighting is still to do.
